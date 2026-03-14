@@ -1,0 +1,78 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container mt-3">
+    @if (!(User?.Identity?.IsAuthenticated ?? false))
+    {
+        <div class="alert alert-warning alert-dismissible fade show text-center shadow-sm border-warning" role="alert">
+            <h5 class="alert-heading fw-bold mb-2">🍽️ Restoranımıza Hoş Geldiniz!</h5>
+            <p class="mb-0">
+                Masa rezervasyonu yapmak ve eşsiz lezzetlerimizi tatmak istiyorsanız, lütfen önce 
+                <a asp-controller="Account" asp-action="Register" class="alert-link">Kayıt Olun</a> ve ardından 
+                <a asp-controller="Account" asp-action="Login" class="alert-link">Giriş Yapın</a>.
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="p-5 mb-5 mt-4 text-white rounded shadow-lg" style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center; background-size: cover; height: 400px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <h1 class="display-4 fw-bold">Lezzetin Yeni Adresi</h1>
+        <p class="lead text-center w-75 mt-3">En taze malzemeler, usta ellerden çıkan eşsiz tatlar ve muhteşem bir atmosfer. Yerinizi hemen ayırtın!</p>
+        
+        <div class="mt-4">
+            @if (User?.Identity?.IsAuthenticated ?? false)
+            {
+                <a asp-controller="Reservation" asp-action="Index" class="btn btn-success btn-lg fw-bold shadow">Hemen Masa Ayırt</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg fw-bold shadow">Aramıza Katıl</a>
+            }
+        </div>
+    </div>
+
+    <h2 class="text-center mb-4 fw-bold">🔥 Öne Çıkan Lezzetlerimiz</h2>
+    <div class="row">
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow border-0">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Pizza" style="height: 250px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Odun Ateşinde Pizza</h5>
+                    <p class="card-text text-muted">İncecik hamur, bol mozzarella ve taptaze İtalyan sosuyla hazırlanan efsane lezzet.</p>
+                </div>
+                <div class="card-footer bg-white border-0 text-center pb-3">
+                    <a asp-controller="Home" asp-action="Menu" class="btn btn-outline-danger fw-bold w-100">Menüyü İncele</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow border-0">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Burger" style="height: 250px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Gurme Kasap Burger</h5>
+                    <p class="card-text text-muted">%100 dana eti, karamelize soğan ve özel şef sosumuzla damak çatlatan bir deneyim.</p>
+                </div>
+                <div class="card-footer bg-white border-0 text-center pb-3">
+                    <a asp-controller="Home" asp-action="Menu" class="btn btn-outline-danger fw-bold w-100">Menüyü İncele</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow border-0">
+                <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Makarna" style="height: 250px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-bold">Taze İtalyan Makarnası</h5>
+                    <p class="card-text text-muted">Günlük hazırlanan taze makarna ve fesleğenli pesto sosun muhteşem İtalyan uyumu.</p>
+                </div>
+                <div class="card-footer bg-white border-0 text-center pb-3">
+                    <a asp-controller="Home" asp-action="Menu" class="btn btn-outline-danger fw-bold w-100">Menüyü İncele</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,48 @@
+﻿@model RestorantDB.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header bg-dark text-white text-center py-3">
+                    <h3 class="font-weight-light my-2">🍽️ RestorantDB Giriş</h3>
+                </div>
+                <div class="card-body p-4">
+                    
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @ViewBag.Error
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+                    <form asp-action="Login" asp-controller="Account" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Email" class="form-control" id="inputEmail" placeholder="name@example.com" />
+                            <label for="inputEmail">E-posta Adresi</label>
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Password" class="form-control" id="inputPassword" type="password" placeholder="Şifre" />
+                            <label for="inputPassword">Şifre</label>
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                            <button type="submit" class="btn btn-primary w-100 py-2">Giriş Yap</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3">
+                    <div class="small">
+                        <a asp-action="Register" asp-controller="Account" class="text-decoration-none fw-bold">Hesabınız yok mu? Hemen Kayıt Olun!</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

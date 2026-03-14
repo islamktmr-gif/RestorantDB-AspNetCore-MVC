@@ -1,0 +1,14 @@
+﻿[
+  {
+    "il": "İstanbul",
+    "ilceler": ["Kadıköy", "Beşiktaş", "Üsküdar", "Şişli"]
+  },
+  {
+    "il": "Ankara",
+    "ilceler": ["Çankaya", "Keçiören", "Etimesgut"]
+  },
+  {
+    "il": "Bayburt",
+    "ilceler": ["Merkez", "Aydıntepe", "Demirözü"]
+  }
+]

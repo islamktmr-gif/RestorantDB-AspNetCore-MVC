@@ -1,0 +1,65 @@
+﻿@using System.Linq
+@model IEnumerable<RestorantDB.Models.Order>
+@{ ViewData["Title"] = "Mutfak - Gelen Siparişler"; }
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-danger">👨‍🍳 Mutfak Sipariş Ekranı</h2>
+        <a asp-action="Index" class="btn btn-outline-secondary fw-bold">Kullanıcı Paneline Dön</a>
+    </div>
+    <div class="row">
+        @if (Model == null || !Model.Any())
+        {
+            <div class="alert alert-info text-center fw-bold shadow-sm">Henüz bekleyen bir sipariş bulunmuyor.</div>
+        }
+        else
+        {
+            @foreach (var order in Model)
+            {
+                <div class="col-md-12 mb-4">
+                    <div class="card shadow border-0 border-start border-danger border-5">
+                        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                            <span class="fw-bold fs-5 text-dark">Sipariş #@order.Id</span>
+                            <span class="text-muted fw-semibold">📅 @order.OrderDate.ToString("dd MMMM yyyy - HH:mm")</span>
+                            <span class="badge bg-primary fs-6">Kullanıcı ID: @order.UserId</span>
+                        </div>
+                        <div class="card-body row">
+                            <div class="col-md-8">
+                                <h6 class="fw-bold text-secondary mb-3">Sipariş Detayları:</h6>
+                                <ul class="list-group list-group-flush mb-3">
+                                    @foreach (var detail in order.OrderDetails ?? Enumerable.Empty<RestorantDB.Models.OrderDetail>())
+                                    {
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span>🍕 @detail.ProductName <strong>(x @detail.Quantity)</strong></span>
+                                            <span class="text-success fw-bold">@detail.UnitPrice.ToString("C2")</span>
+                                        </li>
+                                    }
+                                </ul>
+                                <h5 class="fw-bold text-end mt-3 border-top pt-2">
+                                    Genel Toplam: <span class="text-danger">@order.TotalPrice.ToString("C2")</span>
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-4 border-start text-center d-flex flex-column justify-content-center">
+                                <h6 class="fw-bold text-muted mb-2">Mevcut Durum</h6>
+                                <span class="badge bg-warning text-dark fs-5 mb-4 p-2">@order.Status</span>
+                                
+                                <form asp-action="UpdateOrderStatus" method="post">
+                                    <input type="hidden" name="id" value="@order.Id" />
+                                    <select name="newStatus" class="form-select mb-2 fw-bold text-center">
+                                        <option value="Hazırlanıyor">🍳 Hazırlanıyor</option>
+                                        <option value="Yolda">🛵 Yolda</option>
+                                        <option value="Teslim Edildi">✅ Teslim Edildi</option>
+                                        <option value="İptal Edildi">❌ İptal Edildi</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-success w-100 fw-bold shadow-sm">Durumu Güncelle</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+

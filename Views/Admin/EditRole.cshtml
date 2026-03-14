@@ -1,0 +1,46 @@
+﻿@model RestorantDB.Models.User
+@{
+    ViewData["Title"] = "Yetki Değiştir";
+}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 rounded-lg">
+                <div class="card-header bg-warning text-dark text-center py-3">
+                    <h4 class="font-weight-bold my-2">Yetki Düzenle</h4>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <div class="alert alert-info text-center mb-4">
+                        <strong>@Model.Email</strong> kullanıcısının yetkisini değiştiriyorsunuz.
+                    </div>
+                    <form asp-action="EditRole" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="form-group mb-4">
+                            <label class="fw-bold mb-2">Sistemdeki Rolü</label>
+                            <select name="roleId" class="form-select border-warning">
+                                @foreach (var role in ViewBag.Roles)
+                                {
+                                    if (role.Id == Model.RoleId)
+                                    {
+                                        <option value="@role.Id" selected>@role.RoleName</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@role.Id">@role.RoleName</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning fw-bold">Yetkiyi Güncelle</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç ve Geri Dön</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

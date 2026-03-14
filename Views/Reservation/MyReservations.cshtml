@@ -1,0 +1,50 @@
+﻿@model IEnumerable<RestorantDB.Models.Reservation>
+@{
+    ViewData["Title"] = "Rezervasyonlarım";
+}
+<div class="container mt-5">
+    <h2 class="mb-4 text-info fw-bold">📝 Geçmiş ve Aktif Rezervasyonlarım</h2>
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Kayıt Adı</th>
+                            <th>Telefon</th>
+                            <th>Masa Bilgisi</th>
+                            <th>Rezervasyon Zamanı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <strong>Henüz adınıza kayıtlı bir rezervasyon bulunmuyor.</strong><br/>
+                                    <a asp-action="Index" class="btn btn-sm btn-success mt-2">Hemen Masa Seç</a>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var res in Model)
+                            {
+                                <tr>
+                                    <td class="align-middle fw-bold">@res.CustomerName</td>
+                                    <td class="align-middle">@res.Phone</td>
+                                    <td class="align-middle">
+                                        <span class="badge bg-success fs-6">Masa @res.TableNo</span>
+                                    </td>
+                                    <td class="align-middle">@res.ReservationDate.ToString("dd MMMM yyyy, HH:mm")</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
