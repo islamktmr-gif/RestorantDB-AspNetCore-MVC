@@ -41,6 +41,7 @@
                                     }
                                 </td>
                                 <td class="text-center align-middle">
+                                    <a asp-action="EditUser" asp-route-id="@user.Id" class="btn btn-sm btn-primary fw-bold">Düzenle</a>
                                     <a asp-action="EditRole" asp-route-id="@user.Id" class="btn btn-sm btn-warning fw-bold">Yetki Değiştir</a>
                                     <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-sm btn-danger fw-bold" onclick="return confirm('Bu kullanıcıyı silmek istediğinize emin misiniz?');">Sil</a>
                                 </td>

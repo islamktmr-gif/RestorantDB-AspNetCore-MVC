@@ -32,6 +32,43 @@ namespace RestorantDB.Controllers
             return RedirectToAction("Index");
         }
         [HttpGet]
+        public async Task<IActionResult> EditUser(int id)
+        {
+            var user = await _context.Users.Include(u => u.Role).FirstOrDefaultAsync(u => u.Id == id);
+            if (user == null)
+            {
+                return NotFound();
+            }
+            return View(user);
+        }
+        [HttpPost]
+        public async Task<IActionResult> EditUser(int id, string email, string tcNo, string dogumYeriIl, string dogumYeriIlce)
+        {
+            var user = await _context.Users.FindAsync(id);
+            if (user == null)
+            {
+                return NotFound();
+            }
+            if (_context.Users.Any(u => u.Email == email && u.Id != id))
+            {
+                TempData["Error"] = "Bu e-posta adresi başka bir kullanıcıya ait!";
+                return RedirectToAction("EditUser", new { id });
+            }
+            if (_context.Users.Any(u => u.TcNo == tcNo && u.Id != id))
+            {
+                TempData["Error"] = "Bu TC Kimlik No başka bir kullanıcıya ait!";
+                return RedirectToAction("EditUser", new { id });
+            }
+            user.Email = email;
+            user.TcNo = tcNo;
+            user.DogumYeriIl = dogumYeriIl;
+            user.DogumYeriIlce = dogumYeriIlce;
+            _context.Users.Update(user);
+            await _context.SaveChangesAsync();
+            TempData["Success"] = "Kullanıcı bilgileri başarıyla güncellendi!";
+            return RedirectToAction("Index");
+        }
+        [HttpGet]
         public async Task<IActionResult> EditRole(int id)
             {
                 var user = await _context.Users.Include(u => u.Role).FirstOrDefaultAsync(u => u.Id == id);
