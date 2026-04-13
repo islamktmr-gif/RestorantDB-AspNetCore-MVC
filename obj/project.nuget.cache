@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "Yo1mR1YlinM=",
+  "dgSpecHash": "8NPhOFHfQWk=",
   "success": true,
   "projectFilePath": "C:\\Users\\islam\\Desktop\\RestorantDB\\RestorantDB.csproj",
   "expectedPackageFiles": [
@@ -52,5 +52,15 @@
     "C:\\Users\\islam\\.nuget\\packages\\system.security.cryptography.pkcs\\9.0.4\\system.security.cryptography.pkcs.9.0.4.nupkg.sha512",
     "C:\\Users\\islam\\.nuget\\packages\\system.security.cryptography.protecteddata\\9.0.4\\system.security.cryptography.protecteddata.9.0.4.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.",
+      "projectPath": "C:\\Users\\islam\\Desktop\\RestorantDB\\RestorantDB.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\islam\\Desktop\\RestorantDB\\RestorantDB.csproj",
+      "targetGraphs": []
+    }
+  ]
 }

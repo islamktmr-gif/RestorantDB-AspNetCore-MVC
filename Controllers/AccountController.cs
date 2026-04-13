@@ -50,11 +50,11 @@ namespace RestorantDB.Controllers
                 var user = new User
                 {
                     Email = model.Email,
-                    Password = model.Password, // Gerçek projede hashlenmeli ama hoca istememiş
+                    Password = model.Password, 
                     TcNo = model.TcNo,
                     DogumYeriIl = model.DogumYeriIl,
                     DogumYeriIlce = model.DogumYeriIlce,
-                    RoleId = 2 // Varsayılan olarak 'Kullanıcı' rolü (Önce roller tablosuna 1-Admin 2-Kullanıcı eklemelisin)
+                    RoleId = 2 
                 };
                 _context.Users.Add(user);
                 await _context.SaveChangesAsync();
@@ -89,13 +89,13 @@ public async Task<IActionResult> Login(LoginViewModel model)
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(ClaimTypes.Email, user.Email ?? ""),
-                new Claim(ClaimTypes.Role, user.Role?.RoleName ?? "User") // Hocanın istediği 'Rol Bazlı Yetkilendirme'nin kalbi burası
+                new Claim(ClaimTypes.Role, user.Role?.RoleName ?? "User") 
             };
             var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
             if (user.Role?.RoleName == "Admin")
             {
-                return RedirectToAction("Index", "Admin"); // Bu sayfayı daha sonra yapacağız
+                return RedirectToAction("Index", "Admin");
             }
             
             return RedirectToAction("Index", "Home");
@@ -104,7 +104,7 @@ public async Task<IActionResult> Login(LoginViewModel model)
         ModelState.AddModelError("", "E-posta veya şifre hatalı!");
     }
     return View(model);
-}
+    }
 public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);

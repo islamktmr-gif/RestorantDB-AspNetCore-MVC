@@ -6,11 +6,11 @@ namespace RestorantDB.Models
     {
         [Key]
         public int Id { get; set; }
-        public int OrderId { get; set; } // Hangi fişe ait?
-        public int ProductId { get; set; } // Hangi yemek alındı?
-        public string? ProductName { get; set; } // Yemeğin adı (Tabloda kolay göstermek için)
-        public int Quantity { get; set; } // Kaç porsiyon?
-        public decimal UnitPrice { get; set; } // O anki fiyatı neydi?
+        public int OrderId { get; set; } 
+        public int ProductId { get; set; } 
+        public string? ProductName { get; set; } 
+        public int Quantity { get; set; } 
+        public decimal UnitPrice { get; set; }
         [ForeignKey("OrderId")]
         public Order? Order { get; set; }
         [ForeignKey("ProductId")]

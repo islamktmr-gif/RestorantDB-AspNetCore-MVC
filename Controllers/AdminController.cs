@@ -94,10 +94,10 @@ namespace RestorantDB.Controllers
             var order = await _context.Orders.FindAsync(id);
             if (order != null)
             {
-                order.Status = newStatus; // Yeni durumu ata
-                await _context.SaveChangesAsync(); // SQL'e kaydet
+                order.Status = newStatus; 
+                await _context.SaveChangesAsync(); 
             }
-            return RedirectToAction("Orders"); // Sayfayı yenile
+            return RedirectToAction("Orders"); 
         }
     }
 }

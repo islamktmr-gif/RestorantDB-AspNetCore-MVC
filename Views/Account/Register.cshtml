@@ -93,11 +93,11 @@
                         $.each(ilVerisi.ilceler, function (index, ilce) {
                             ilceDropdown.append(`<option value="${ilce}">${ilce}</option>`);
                         });
-                        ilceDropdown.prop('disabled', false); // İlçeyi aktif et
+                        ilceDropdown.prop('disabled', false); 
                     }
                 });
             } else {
-                ilceDropdown.prop('disabled', true); // İl seçilmediyse ilçeyi kapat
+                ilceDropdown.prop('disabled', true); 
             }
         });
     });

@@ -68,7 +68,7 @@ namespace RestorantDB.Controllers
             var itemToRemove = cart.FirstOrDefault(c => c.ProductId == productId);
             if (itemToRemove != null)
             {
-                cart.Remove(itemToRemove); // Listeden uçur
+                cart.Remove(itemToRemove); 
                 
                 HttpContext.Session.SetString("Cart", JsonSerializer.Serialize(cart));
             }
@@ -94,8 +94,8 @@ namespace RestorantDB.Controllers
         {
             UserId = currentUserId,
             OrderDate = DateTime.Now,
-            TotalPrice = cart.Sum(c => c.TotalPrice), // Sepetteki genel toplamı hesapla
-            Status = "Hazırlanıyor" // İlk sipariş düştüğünde durumu budur
+            TotalPrice = cart.Sum(c => c.TotalPrice), 
+            Status = "Hazırlanıyor" 
         };
         _context.Orders.Add(newOrder);
         await _context.SaveChangesAsync(); 
@@ -103,9 +103,9 @@ namespace RestorantDB.Controllers
         {
             var orderDetail = new OrderDetail
             {
-                OrderId = newOrder.Id, // Bağlantı noktası burası!
+                OrderId = newOrder.Id,  
                 ProductId = item.ProductId,
-                ProductName = item.ProductName, // Tabloda rahat okumak için
+                ProductName = item.ProductName, 
                 Quantity = item.Quantity,
                 UnitPrice = item.Price
             };
