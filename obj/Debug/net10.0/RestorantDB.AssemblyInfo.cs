@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RestorantDB")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56260529100e8f5d4c24c831084196c92a0bdf75")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f561caabd89e3e3821a26eb9d8c533a65e068e2a")]
 [assembly: System.Reflection.AssemblyProductAttribute("RestorantDB")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RestorantDB")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
